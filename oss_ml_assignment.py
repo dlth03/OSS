@@ -1,5 +1,7 @@
 from sklearn.datasets import load_breast_cancer
 from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
 
 
 # 1. 데이터셋 로드
@@ -23,3 +25,22 @@ X_train, X_test, y_train, y_test = train_test_split(
 
 print("Train data shape:", X_train.shape)
 print("Test data shape:", X_test.shape)
+
+
+# 3. 머신러닝 모델 생성 및 학습
+model = RandomForestClassifier(
+    n_estimators=100,
+    random_state=42
+)
+
+model.fit(X_train, y_train)
+
+
+# 4. 예측
+y_pred = model.predict(X_test)
+
+
+# 5. 정확도 출력
+accuracy = accuracy_score(y_test, y_pred)
+
+print("Accuracy:", accuracy)
